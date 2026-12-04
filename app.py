@@ -220,8 +220,8 @@ def main():
                 </div>
                 """, unsafe_allow_html=True)
 
-            # Clean 2-Column Inspection View: Uploaded Photo + Forensic Telemetry
-            st.markdown("### 📸 Inspection & Forensic Summary")
+            # Clean 2-Column Inspection View: Uploaded Photo + Overall Authenticity Index
+            st.markdown("### 📸 Inspection Summary")
             col_img, col_info = st.columns([1, 1], gap="large")
 
             with col_img:
@@ -235,36 +235,7 @@ def main():
                     <div class="telemetry-value" style="color: {score_color};">{diag['authenticity_score']:.1f}%</div>
                     <div class="telemetry-note">Risk Level: <strong>{diag['risk_level']}</strong> &bull; Faces Detected: <strong>{faces_count}</strong></div>
                 </div>
-                <div class="telemetry-card">
-                    <div class="telemetry-label">Biometric &amp; Texture Signals</div>
-                    <div class="telemetry-note">
-                        &bull; <strong>Skin Micro-Texture:</strong> {face_res['texture_forensics']['explanation']}<br/>
-                        &bull; <strong>Eye &amp; Landmark Symmetry:</strong> {face_res['landmark_forensics']['explanation']}
-                    </div>
-                </div>
-                <div class="telemetry-card">
-                    <div class="telemetry-label">Digital Provenance &amp; Metadata</div>
-                    <div class="telemetry-note">
-                        &bull; <strong>Resolution:</strong> <code>{diag['resolution']}</code><br/>
-                        &bull; <strong>SHA-256:</strong> <code>{diag['sha256'][:18]}...</code>
-                    </div>
-                </div>
                 """, unsafe_allow_html=True)
-
-            # Metrics Breakdown
-            st.markdown("### 📊 Forensic Details")
-            col_m1, col_m2 = st.columns(2)
-
-            with col_m1:
-                st.write("**Deep Learning Neural Score:**")
-                st.progress(float(np.clip(face_res['fake_prob'], 0.0, 1.0)))
-                st.caption(f"Neural Synthetic Probability: {face_res['fake_prob']*100:.1f}%")
-
-            with col_m2:
-                st.write("**Frequency Spectrum Anomaly:**")
-                fft_score = float(diag['global_fft']['anomaly_score'])
-                st.progress(float(np.clip(fft_score, 0.0, 1.0)))
-                st.caption(f"Fourier Frequency Anomaly: {fft_score*100:.1f}%")
 
             # Reset Button
             st.write("")
