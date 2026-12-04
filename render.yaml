@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: deepfake-detection
+    runtime: docker
+    plan: standard
+    healthCheckPath: /_stcore/health
+    envVars:
+      - key: PORT
+        value: "8501"
+      - key: TF_ENABLE_ONEDNN_OPTS
+        value: "0"

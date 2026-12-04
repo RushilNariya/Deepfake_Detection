@@ -1,0 +1,44 @@
+{
+    "python.defaultInterpreterPath": "C:\\Users\\Rushil\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+    "python.analysis.extraPaths": [
+        "F:/SGP-2",
+        "F:/SGP-2/core",
+        "F:/SGP-2/training",
+        "C:/Users/Rushil/AppData/Local/Programs/Python/Python311/Lib/site-packages",
+        "C:/Users/Rushil/AppData/Roaming/Python/Python311/site-packages",
+        "C:/Users/Rushil/AppData/Local/Programs/Python/Python311/Lib"
+    ],
+    "python.autoComplete.extraPaths": [
+        "F:/SGP-2",
+        "F:/SGP-2/core",
+        "F:/SGP-2/training",
+        "C:/Users/Rushil/AppData/Local/Programs/Python/Python311/Lib/site-packages",
+        "C:/Users/Rushil/AppData/Roaming/Python/Python311/site-packages",
+        "C:/Users/Rushil/AppData/Local/Programs/Python/Python311/Lib"
+    ],
+    "python.analysis.typeCheckingMode": "off",
+    "python.analysis.diagnosticSeverityOverrides": {
+        "reportMissingImports": "none",
+        "reportMissingTypeStubs": "none",
+        "reportAttributeAccessIssue": "none",
+        "reportGeneralTypeIssues": "none",
+        "reportUndefinedVariable": "none",
+        "reportUnusedImport": "none",
+        "reportUnusedVariable": "none"
+    },
+    "pyrefly.searchPaths": [
+        "F:/SGP-2",
+        "F:/SGP-2/core",
+        "F:/SGP-2/training",
+        "C:/Users/Rushil/AppData/Local/Programs/Python/Python311/Lib/site-packages",
+        "C:/Users/Rushil/AppData/Roaming/Python/Python311/site-packages",
+        "C:/Users/Rushil/AppData/Local/Programs/Python/Python311/Lib"
+    ],
+    "pyrefly.disabledDiagnostics": [
+        "missing-import",
+        "unbound-variable",
+        "bad-argument-type",
+        "unknown-type",
+        "invalid-type"
+    ]
+}

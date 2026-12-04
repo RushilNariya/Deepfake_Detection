@@ -1,0 +1,26 @@
+{
+    "include": [
+        "."
+    ],
+    "exclude": [
+        "**/node_modules",
+        "**/__pycache__"
+    ],
+    "extraPaths": [
+        "F:/SGP-2",
+        "F:/SGP-2/core",
+        "F:/SGP-2/training",
+        "C:/Users/Rushil/AppData/Local/Programs/Python/Python311/Lib/site-packages",
+        "C:/Users/Rushil/AppData/Roaming/Python/Python311/site-packages",
+        "C:/Users/Rushil/AppData/Local/Programs/Python/Python311/Lib"
+    ],
+    "venvPath": "C:/Users/Rushil/AppData/Local/Programs/Python/Python311",
+    "reportMissingImports": "none",
+    "reportMissingTypeStubs": "none",
+    "reportUnknownMemberType": "none",
+    "reportUnknownVariableType": "none",
+    "reportUnknownArgumentType": "none",
+    "reportGeneralTypeIssues": "none",
+    "reportOptionalMemberAccess": "none",
+    "reportAttributeAccessIssue": "none"
+}
