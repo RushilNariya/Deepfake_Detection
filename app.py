@@ -109,6 +109,33 @@ st.markdown("""
         font-size: 1.05rem;
         margin: 20px 0;
     }
+
+    /* Forensic Telemetry Card */
+    .telemetry-card {
+        background: linear-gradient(145deg, #131C2E 0%, #0D1422 100%);
+        border: 1px solid #1F2B3E;
+        border-radius: 14px;
+        padding: 18px 20px;
+        margin-bottom: 14px;
+    }
+    .telemetry-label {
+        color: #94A3B8;
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-bottom: 4px;
+    }
+    .telemetry-value {
+        color: #F8FAFC;
+        font-size: 1.35rem;
+        font-weight: 700;
+    }
+    .telemetry-note {
+        color: #CBD5E1;
+        font-size: 0.88rem;
+        line-height: 1.45;
+        margin-top: 4px;
+    }
 </style>
 """, unsafe_allow_html=True)
 
@@ -193,30 +220,45 @@ def main():
                 </div>
                 """, unsafe_allow_html=True)
 
-            # Visual Comparison Row
-            st.markdown("### 📸 Detection & Visual Explainability")
-            c1, c2, c3 = st.columns(3)
+            # Clean 2-Column Inspection View: Uploaded Photo + Forensic Telemetry
+            st.markdown("### 📸 Inspection & Forensic Summary")
+            col_img, col_info = st.columns([1, 1], gap="large")
 
-            with c1:
-                st.markdown("**Original (Face Detected)**")
-                st.image(diag['annotated_image'], use_container_width=True)
+            with col_img:
+                st.image(img_np, caption="Uploaded Photo", use_container_width=True)
 
-            with c2:
-                st.markdown("**Cropped Human Face**")
-                st.image(face_res['crop_rgb'], use_container_width=True)
-
-            with c3:
-                st.markdown("**AI Attention Heatmap (Grad-CAM)**")
-                st.image(face_res['gradcam_overlay'], use_container_width=True)
+            with col_info:
+                score_color = "#FF3B30" if is_fake else "#00FFC2"
+                st.markdown(f"""
+                <div class="telemetry-card">
+                    <div class="telemetry-label">Overall Authenticity Index</div>
+                    <div class="telemetry-value" style="color: {score_color};">{diag['authenticity_score']:.1f}%</div>
+                    <div class="telemetry-note">Risk Level: <strong>{diag['risk_level']}</strong> &bull; Faces Detected: <strong>{faces_count}</strong></div>
+                </div>
+                <div class="telemetry-card">
+                    <div class="telemetry-label">Biometric &amp; Texture Signals</div>
+                    <div class="telemetry-note">
+                        &bull; <strong>Skin Micro-Texture:</strong> {face_res['texture_forensics']['explanation']}<br/>
+                        &bull; <strong>Eye &amp; Landmark Symmetry:</strong> {face_res['landmark_forensics']['explanation']}
+                    </div>
+                </div>
+                <div class="telemetry-card">
+                    <div class="telemetry-label">Digital Provenance &amp; Metadata</div>
+                    <div class="telemetry-note">
+                        &bull; <strong>Resolution:</strong> <code>{diag['resolution']}</code><br/>
+                        &bull; <strong>SHA-256:</strong> <code>{diag['sha256'][:18]}...</code>
+                    </div>
+                </div>
+                """, unsafe_allow_html=True)
 
             # Metrics Breakdown
             st.markdown("### 📊 Forensic Details")
             col_m1, col_m2 = st.columns(2)
 
             with col_m1:
-                st.write("**Deep Learning CNN Score:**")
+                st.write("**Deep Learning Neural Score:**")
                 st.progress(float(np.clip(face_res['fake_prob'], 0.0, 1.0)))
-                st.caption(f"CNN Synthetic Probability: {face_res['fake_prob']*100:.1f}%")
+                st.caption(f"Neural Synthetic Probability: {face_res['fake_prob']*100:.1f}%")
 
             with col_m2:
                 st.write("**Frequency Spectrum Anomaly:**")
