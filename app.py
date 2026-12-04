@@ -132,22 +132,11 @@ def main():
     """, unsafe_allow_html=True)
 
     # Image Input Section
-    col_upload, col_demo = st.columns([3, 2])
-
-    with col_upload:
-        uploaded_file = st.file_uploader(
-            "📁 Upload a photo:",
-            type=["jpg", "jpeg", "png", "webp"],
-            help="Upload a portrait or selfie to analyze."
-        )
-
-    with col_demo:
-        st.markdown("**Or test with demo samples:**")
-        demo_choice = st.selectbox(
-            "Select a sample image:",
-            ["-- Select Demo --", "Sample 1: Real Human Face", "Sample 2: Deepfake Face", "Sample 3: Non-Human (Car/Scenery)"],
-            index=0
-        )
+    uploaded_file = st.file_uploader(
+        "📁 Upload a photo:",
+        type=["jpg", "jpeg", "png", "webp"],
+        help="Upload a portrait or selfie to analyze."
+    )
 
     # Determine image to analyze
     target_image = None
@@ -156,21 +145,6 @@ def main():
     if uploaded_file is not None:
         target_image = Image.open(uploaded_file).convert("RGB")
         image_name = uploaded_file.name
-    elif demo_choice == "Sample 1: Real Human Face":
-        p = "assets/sample_images/sample_real_face.jpg"
-        if os.path.exists(p):
-            target_image = Image.open(p).convert("RGB")
-            image_name = "sample_real_face.jpg"
-    elif demo_choice == "Sample 2: Deepfake Face":
-        p = "assets/sample_images/sample_fake_face.jpg"
-        if os.path.exists(p):
-            target_image = Image.open(p).convert("RGB")
-            image_name = "sample_fake_face.jpg"
-    elif demo_choice == "Sample 3: Non-Human (Car/Scenery)":
-        p = "assets/sample_images/sample_non_human_car.jpg"
-        if os.path.exists(p):
-            target_image = Image.open(p).convert("RGB")
-            image_name = "sample_non_human_car.jpg"
 
     # Analysis Pipeline
     if target_image is not None:
