@@ -14,16 +14,13 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libglib2.0-0 \
     && rm -rf /var/lib/apt/lists/*
 
-# Install CPU-only PyTorch first to avoid ~2.5GB CUDA wheel download, then remaining deps
+# Install Python dependencies (uses tensorflow-cpu + onnxruntime, no heavy CUDA wheels)
 COPY requirements.txt .
 RUN pip install --upgrade pip \
-    && pip install --index-url https://download.pytorch.org/whl/cpu "torch>=2.1.0" \
-    && grep -v "^torch" requirements.txt > /tmp/reqs.txt \
-    && pip install -r /tmp/reqs.txt \
-    && rm -f /tmp/reqs.txt
+    && pip install -r requirements.txt
 
-# Pre-cache HuggingFace ViT deepfake detector weights so container starts fast
-RUN python -c "from transformers import ViTForImageClassification, ViTImageProcessor; m='buildborderless/CommunityForensics-DeepfakeDet-ViT'; ViTImageProcessor.from_pretrained(m); ViTForImageClassification.from_pretrained(m)"
+# Pre-cache HuggingFace ONNX ViT deepfake detector weights so container starts fast
+RUN python -c "from huggingface_hub import hf_hub_download; hf_hub_download('buildborderless/CommunityForensics-DeepfakeDet-ViT', 'onnx/model.onnx')"
 
 COPY . .
 
